@@ -1,0 +1,19 @@
+name: Build
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Randomblock1/theos-action@v1.4
+        with:
+          theos-dir: ${{ github.workspace }}/theos
+          theos-src: https://github.com/roothide/theos
+          theos-sdks: https://github.com/theos/sdks
+      - name: Build arm64e
+        run: make package FINALPACKAGE=1 ARCHS=arm64e THEOS_PACKAGE_SCHEME=roothide TARGET_CODESIGN_FLAGS='-S -Cadhoc'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prisonflex-roothide-arm64e
+          path: packages/*.deb

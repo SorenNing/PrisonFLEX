@@ -1,0 +1,10 @@
+Package: com.jailedutils.prisonflex
+Name: PrisonFLEX
+Version: 0.2.0
+Architecture: iphoneos-arm64e
+Description: Localized FLEX loader with alert and keyboard inspection.
+Depends: mobilesubstrate, firmware (>= 14.0), roothide (>= 0.0.1)
+Section: Tweaks
+Maintainer: Ning
+Author: Ning&temp1122-sys
+Tag: purpose::extension
