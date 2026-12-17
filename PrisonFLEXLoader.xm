@@ -1,5 +1,6 @@
 #import <UIKit/UIKit.h>
 #import <objc/runtime.h>
+#import <math.h>
 #import "FLEXManager.h"
 
 // The physical volume buttons are dispatched by SpringBoard, not by the target
@@ -11,11 +12,11 @@ static NSTimeInterval gVolumeUpBegan = 0;
 static NSTimeInterval gVolumeDownBegan = 0;
 
 static BOOL PrisonFLEXIsUp(UIPress *press) {
-    return press.type == UIPressTypeVolumeUp || press.type == (UIPressType)102;
+    return press.type == (UIPressType)102;
 }
 
 static BOOL PrisonFLEXIsDown(UIPress *press) {
-    return press.type == UIPressTypeVolumeDown || press.type == (UIPressType)103;
+    return press.type == (UIPressType)103;
 }
 
 static void PrisonFLEXShow(void) {
